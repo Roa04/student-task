@@ -90,7 +90,7 @@ namespace Stusdent_task22.Controllers
             return View(students);
         }
 
-       
+
         public IActionResult ShowStudent(int id)
         {
             int? studentId = HttpContext.Session.GetInt32("St");
@@ -307,6 +307,4 @@ namespace Stusdent_task22.Controllers
 
     }
 }
-
-   
 
