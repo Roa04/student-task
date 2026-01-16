@@ -1,0 +1,22 @@
+﻿
+@model Student
+@{
+    ViewData["Title"] = "AddStudent";
+}
+
+<form class="my-form" asp-action="AddStudent" method="post">
+    <div asp-validation-summary="All"></div>
+
+    <label for="name">Student Name</label>
+    <input type="text" id="name" asp-for="Name" /><br />
+
+    <label>Select Task</label>
+    <select asp-for="TaskId" asp-items="@(new SelectList(ViewBag.Tasks, "TaskId", "title"))">
+        <option value="">-- Select Task --</option>
+    </select><br />
+
+    <label for="pass">Password</label>
+    <input type="text" id="pass" asp-for="Password"/><br />
+
+    <input class="my-button" type="submit" value="Add Student" />
+    </form>

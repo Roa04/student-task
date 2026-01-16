@@ -1,0 +1,16 @@
+﻿@model Stusdent_task22.Models.Student
+
+@{
+    ViewData["Title"] = "Update Student Name";
+}
+
+<h2>Update Student Name</h2>
+
+<form asp-action="UpdateStudent" method="post">
+    <input type="hidden" name="StudentId" value="@Model.StudentId" />
+
+    <label>Student Name</label><br />
+    <input type="text" name="Name" value="@Model.Name" /><br /><br />
+
+    <button type="submit">Update Name</button>
+</form>

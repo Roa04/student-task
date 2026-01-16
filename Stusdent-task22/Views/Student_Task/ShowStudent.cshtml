@@ -1,0 +1,26 @@
+﻿@model Stusdent_task22.Models.Student
+
+@{
+    ViewData["Title"] = "ShowStudent";
+}
+
+<table>
+    <tr>
+        <th>Student Name</th>
+        <td>@Model.Name</td>
+    </tr>
+    <tr>
+        <th>Task</th>
+        <td>
+            @if (Model.Task != null)
+            {
+                <strong>@Model.Task.title</strong>   @Model.Task.Description
+                
+                        }
+            else
+            {
+                <em>No task assigned</em>
+            }
+        </td>
+    </tr>
+</table>

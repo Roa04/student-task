@@ -1,0 +1,48 @@
+﻿@model List<Stusdent_task22.Models.Student>
+
+@{
+    ViewData["Title"] = "ShowAllStudent";
+}
+
+<a class="btn" asp-action="AddStudent">Add Student</a>
+<a class="btn" asp-action="SearchStudent">Search Student</a>
+
+<table>
+    <tr>
+        <th>StudentId</th>
+        <th>Student Name</th>
+        <th>Task</th>
+        <th>Password</th>
+        <th>Show</th>
+        <th>Update</th>
+        <th>Delete</th>
+    </tr>
+@foreach (var student in Model)
+{
+        <tr>
+            <td>@student.StudentId</td>
+            <td>@student.Name</td>
+            <td>
+                @if (student.Task != null)
+                {
+                    <strong>@student.Task.title - @student.Task.Description</strong>
+                }
+                else
+                {
+                    <em>No Task assigned</em>
+                }
+            </td>
+            <td>@student.Password</td>
+            <td>
+                <a asp-action="ShowStudent" asp-route-id="@student.StudentId">Show</a>
+            </td>
+            <td>
+                <a asp-action="UpdateStudent" asp-route-id="@student.StudentId">Update</a>
+            </td>
+            <td>
+                <a asp-action="DeleteStudent" asp-route-id="@student.StudentId">Delete</a>
+            </td>
+        </tr>
+}
+
+</table>

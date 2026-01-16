@@ -1,0 +1,17 @@
+﻿@model Stusdent_task22.Models.Student
+
+<form asp-action="DeleteStudentConfirmed" method="post">
+    @Html.AntiForgeryToken()
+
+    <h3>Are you sure you want to delete this student and their task?</h3>
+
+    <input type="hidden" asp-for="StudentId" />
+
+    <label>Student Name</label>
+    <input type="text" value="@Model.Name" readonly />
+
+    <br /><br />
+
+    <button type="submit">Yes, Delete</button>
+    <a asp-action="ShowAllStudent">Cancel</a>
+    </form>

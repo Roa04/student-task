@@ -1,0 +1,27 @@
+﻿@model string
+
+@{
+    int? studentId = Context.Session.GetInt32("St");
+    string isAdmin = Context.Session.GetString("IsAdmin");
+}
+
+<h1>Welcome @Model</h1>
+
+@if (studentId == null)
+{
+    <a href="@Url.Action("Login", "Student_Task")" class="btn btn-primary">Login</a>
+}
+else if (isAdmin == "True")
+{
+    <a href="@Url.Action("ShowAllStudent", "Student_Task")" class="btn">View All Students</a>
+    <a href="@Url.Action("ShowAllTask", "Student_Task")" class="btn">View All Tasks</a>
+    <a href="@Url.Action("Logout", "Student_Task")" class="btn btn-primary">Logout</a>
+    <a href="@Url.Action("ChangePassword", "Student_Task")" class="btn btn-primary">Change Password</a>
+}
+else
+{
+    <a href="@Url.Action("ShowStudent", "Student_Task", new { id = studentId })" class="btn btn-primary">View My Data</a>
+    <a href="@Url.Action("UpdateStudent", "Student_Task", new { id = studentId })" class="btn btn-primary">Update My Name</a>
+    <a href="@Url.Action("Logout", "Student_Task")" class="btn btn-primary">Logout</a>
+    <a href="@Url.Action("ChanePassword", "Student_Task")" class="btn btn-primary">Change Password</a>
+}
