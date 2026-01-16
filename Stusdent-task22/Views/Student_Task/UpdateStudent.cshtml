@@ -1,16 +1,28 @@
 ﻿@model Stusdent_task22.Models.Student
-
+@using Microsoft.AspNetCore.Mvc.Rendering
 @{
-    ViewData["Title"] = "Update Student Name";
+    ViewData["Title"] = "UpdateStudent";
 }
 
-<h2>Update Student Name</h2>
-
 <form asp-action="UpdateStudent" method="post">
-    <input type="hidden" name="StudentId" value="@Model.StudentId" />
+    <input type="hidden" asp-for="StudentId" />
 
     <label>Student Name</label><br />
-    <input type="text" name="Name" value="@Model.Name" /><br /><br />
+    <input asp-for="Name" /><br /><br />
 
-    <button type="submit">Update Name</button>
+    <label>Select Task</label><br />
+    <select asp-for="TaskId"
+            asp-items="@(new SelectList(ViewBag.Tasks, "TaskId", "title", Model.TaskId))">
+        <option value="">-- Select Task --</option>
+    </select>
+
+    <br /><br />
+    <button type="submit">Update</button>
+
 </form>
+
+<style>
+    label {
+        margin-right: 10px;
+    }
+</style>

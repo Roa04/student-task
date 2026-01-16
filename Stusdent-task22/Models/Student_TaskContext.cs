@@ -24,7 +24,7 @@ namespace Stusdent_task22.Models
         StudentId = 7,
         Name = "Ahmad",
         Password = "123",
-        IsAdmin = false,
+        IsAdmin = true,
         TaskId = 7
     },
     new Student

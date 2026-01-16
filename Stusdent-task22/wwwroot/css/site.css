@@ -17,75 +17,103 @@ body {
     margin-bottom: 60px;
 }
 
+
 td, th, table {
-    border: solid black;
-    border_collapse: collapse;
+    border: 1px solid #1c9e96; /* Matching border color */
 }
 
 td, th {
     text-align: center;
-    font-weight: bold;
+    font-weight: 600; /* Semi-bold instead of bold for better readability */
 }
 
 table {
     width: 90%;
     margin: 20px auto;
     border-collapse: collapse;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* ?? ???? */
+    box-shadow: rgba(28, 158, 150, 0.15) 0px 3px 10px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
-/* ??? ?????? */
+/* Table header */
 th {
-    background-color: #34495E; /* ??? ???? ?????? ?? ??????? */
-    color: #ECF0F1; /* ?? ???? */
-    padding: 15px;
+    color: white;
+    padding: 16px;
     text-align: center;
     font-size: 16px;
+    background-color: #08a89e; /* Darker shade */
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
+.table tr:first-child {
+    background-color: #08a89e;
+}
+/* First row - base color */
 
-/* ???? ?????? */
-td {
-    background-color: #FFFFFF; /* ???? ?????? */
-    color: #2C3E50; /* ?? ???? */
-    padding: 12px;
+
+/* Even rows - 1 shade lighter */
+tbody tr:nth-child(even) td {
+    background-color: #e8f7f6; /* Light shade */
+    color: #2C3E50;
+    padding: 14px;
     text-align: center;
     font-size: 15px;
 }
 
-/* ????? ???? ??? ?????? ???? ??????? */
-tr:hover {
-    background-color: #F1C40F; /* ?? ???? ???? ??? hover */
-    color: #FFFFFF;
+/* Odd rows - 2 shades lighter */
+tbody tr:nth-child(odd) td {
+    background-color: #f5fcfb; /* Very light shade */
+    color: #2C3E50;
+    padding: 14px;
+    text-align: center;
+    font-size: 15px;
 }
 
-/* ?? ???? ???? ??? ?????? */
+/* Hover effect */
+tr:hover td {
+    background-color: rgba(32, 178, 170, 0.2) !important;
+    transition: background-color 0.3s ease;
+}
+
+/* Bottom borders */
 tr:not(:last-child) td {
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid rgba(28, 158, 150, 0.2);
 }
 
-/* ????? ?????? */
+
 .table-btn {
-    padding: 7px 15px;
+    padding: 8px 16px;
     border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    color: #FFFFFF;
-    background-color: #E67E22;
+    border-radius: 6px;
+    font-weight: 600;
+    color: white;
+    background-color: #1c9e96; /* Matching header color */
     cursor: pointer;
-    transition: background 0.3s, transform 0.3s;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
 }
+
+    .table-btn:hover {
+        background-color: #178a83; /* Even darker on hover */
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(28, 158, 150, 0.3);
+    }
+
 
     .table-btn:hover {
         background-color: #D35400;
         transform: translateY(-2px);
     }
 
+
 form {
     width: 50%;
     margin: 20px auto;
-    background-color: #34495E; /* ??? ??????? */
-    padding: 25px;
+    background-color: #0b9c87; 
+    padding: 30px;
     border-radius: 10px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.3);
     color: #ECF0F1; /* ??? ???? */
@@ -112,29 +140,33 @@ form {
         box-sizing: border-box;
     }
 
-    /* ?? ??????? */
+
     form input[type="submit"],
     form button {
-        background-color: #6aa84f;
-        color: #ffffff;
+        background-color: #e8f7f6;
         border: none;
         padding: 10px 20px;
         border-radius: 5px;
         font-weight: bold;
         cursor: pointer;
         transition: background 0.3s, transform 0.3s;
+        margin-top: 10px;
+        display: inline-block;
+        align-self: center;
     }
 
         form input[type="submit"]:hover,
-        my-button:hover {
-            background-color: #3498db;
-            transform: translateY(-2px);
+        form button:hover {
+            background-color: #5e706e;
+            transform: translateY(-4px);
         }
 
+
 .btn {
-    display: inline-block; /* ???? ?????? ????? ??? ?? */
+    display: inline-block; 
+    align-self: center;
     padding: 10px 20px; /* ??????? ???? ???? */
-    background-color: #3498db;
+    background-color: #0b9c87;
     color: white; /* ??? ???? */
     text-decoration: none; /* ????? ???? ?????? ?????? */
     border-radius: 5px; /* ???? ??????? */

@@ -89,6 +89,8 @@ namespace Stusdent_task22.Controllers
 
             return View(students);
         }
+
+       
         public IActionResult ShowStudent(int id)
         {
             int? studentId = HttpContext.Session.GetInt32("St");
@@ -176,28 +178,50 @@ namespace Stusdent_task22.Controllers
 
             Student student;
 
+            // الأدمن يقدر يعدل أي طالب
             if (isAdmin == "True")
                 student = cc.Students.FirstOrDefault(s => s.StudentId == id);
             else
+                // الطالب يعدل حاله فقط
                 student = cc.Students.FirstOrDefault(s => s.StudentId == sessionId);
 
             if (student == null)
                 return RedirectToAction("ShowAllStudent");
 
+            // نبعث التاسكات للدروب داون
+            ViewBag.Tasks = cc.Tasks.ToList();
+
             return View(student);
         }
-
         [HttpPost]
-        public IActionResult UpdateStudent(int StudentId, string Name)
+        public IActionResult UpdateStudent(Student g)
         {
-            var student = cc.Students.FirstOrDefault(s => s.StudentId == StudentId);
+            int? sessionId = HttpContext.Session.GetInt32("St");
+            string isAdmin = HttpContext.Session.GetString("IsAdmin");
+
+            if (sessionId == null)
+                return RedirectToAction("Login");
+
+            Student student;
+
+            if (isAdmin == "True")
+                student = cc.Students.FirstOrDefault(s => s.StudentId == g.StudentId);
+            else
+                student = cc.Students.FirstOrDefault(s => s.StudentId == sessionId);
+
             if (student == null)
                 return NotFound();
 
-            student.Name = Name;
+            // ✅ التعديل الحقيقي
+            student.Name = g.Name;
+            student.TaskId = g.TaskId;
+
             cc.SaveChanges();
 
-            return RedirectToAction("ShowStudent", new { id = student.StudentId });
+            if (isAdmin == "True")
+                return RedirectToAction("ShowAllStudent");
+            else
+                return RedirectToAction("ShowStudent", new { id = sessionId });
         }
         [HttpGet]
         public IActionResult DeleteStudent(int id)
@@ -266,6 +290,19 @@ namespace Stusdent_task22.Controllers
 
             return View("ShowAllStudent", students); // نرسل القائمة للـ View الصحيح
 
+        }
+        [HttpGet]
+        public IActionResult ShowAllTask()
+        {
+            string isAdmin = HttpContext.Session.GetString("IsAdmin");
+            if (isAdmin != "True")
+                return RedirectToAction("Login");
+
+            var tasks = cc.Tasks
+                          .Include(t => t.Student) // optional
+                          .ToList();
+
+            return View(tasks);
         }
 
     }
