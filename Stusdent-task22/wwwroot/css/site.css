@@ -131,7 +131,7 @@ form {
     form input[type="text"],
     form input[type="number"],
     form select,
-    form textarea {
+    form textarea,#pass {
         width: 100%;
         padding: 10px;
         margin-bottom: 15px;
