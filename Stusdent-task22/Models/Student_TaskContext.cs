@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 
 namespace Stusdent_task22.Models
 {
@@ -11,12 +12,12 @@ namespace Stusdent_task22.Models
         public DbSet<Task> Tasks { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-           
+
 
             modelBuilder.Entity<Task>()
-               .HasMany(t => t.Student)      
-               .WithOne(s => s.Task)         
-               .HasForeignKey(s => s.TaskId)   
+               .HasMany(t => t.Student)
+               .WithOne(s => s.Task)
+               .HasForeignKey(s => s.TaskId)
                .OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<Student>().HasData(
@@ -58,7 +59,7 @@ namespace Stusdent_task22.Models
               new Task { TaskId = 8, title = "Science Report", Description = "Write about plants" },
               new Task { TaskId = 9, title = "English Reading", Description = "Read chapter 3" },
               new Task { TaskId = 10, title = "Computer", Description = "Simple C# program" },
-              
+
                 new Task { TaskId = 11, title = "study", Description = "quiz math" });
 
 
@@ -67,5 +68,4 @@ namespace Stusdent_task22.Models
     }
 }
 
-    
 
