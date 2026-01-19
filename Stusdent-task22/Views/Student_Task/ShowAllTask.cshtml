@@ -23,10 +23,11 @@
             <td>@t.title</td>
             <td>@t.Description</td>
                 <td>
-                    @(t.Student != null && t.Student.Any())
+                    @if(t.Student != null && t.Student.Any())
                     {
                         @string.Join(", ", t.Student.Select(s => s.Name))
                     }
+                       else{    }
                 </td>
         </tr>
     }
