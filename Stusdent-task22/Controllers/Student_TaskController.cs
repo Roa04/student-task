@@ -46,8 +46,8 @@ namespace Stusdent_task22.Controllers
             if (studentId == null)
                 return RedirectToAction("Login");
 
-            // نرسل للـ View رقم الطالب إذا حابة تعرضيه
-            ViewBag.StudentId = studentId;
+           
+                       ViewBag.StudentId = studentId;
 
             return View();
         }
@@ -59,30 +59,30 @@ namespace Stusdent_task22.Controllers
             if (studentId == null)
                 return RedirectToAction("Login");
 
-            // جلب الطالب من الداتا بيس باستخدام FirstOrDefault
+          
             var student = cc.Students.FirstOrDefault(s => s.StudentId == studentId);
 
             if (student == null)
             {
-                // لو الطالب مش موجود أصلاً، نرجع Login
+              
                 return RedirectToAction("Login");
             }
 
             student.Password = Password;
             cc.SaveChanges();
 
-            // بعد تغيير الباسورد، يفضل مسح الـ Session و إعادة تسجيل الدخول
+             
             HttpContext.Session.Clear();
             return RedirectToAction("Login");
         }
         public IActionResult ShowAllStudent()
         {
-            // نتحقق من وجود Session و صلاحية Admin
+           
             string isAdmin = HttpContext.Session.GetString("IsAdmin");
             if (isAdmin != "True")
                 return RedirectToAction("Login");
 
-            // جلب كل الطلاب مع المهام
+          
             var students = cc.Students
                              .Include(s => s.Task)
                              .ToList();
@@ -127,7 +127,7 @@ namespace Stusdent_task22.Controllers
             if (isAdmin != "True")
                 return RedirectToAction("Login");
 
-            // عرض جميع المهام الموجودة
+           
             ViewBag.Tasks = cc.Tasks.ToList();
             return View();
         }
@@ -178,18 +178,18 @@ namespace Stusdent_task22.Controllers
 
             Student student;
 
-            // الأدمن يقدر يعدل أي طالب
+            
             if (isAdmin == "True")
                 student = cc.Students.FirstOrDefault(s => s.StudentId == id);
             else
-                // الطالب يعدل حاله فقط
+ 
                 student = cc.Students.FirstOrDefault(s => s.StudentId == sessionId);
 
             if (student == null)
                 return RedirectToAction("ShowAllStudent");
 
-            // نبعث التاسكات للدروب داون
-            ViewBag.Tasks = cc.Tasks.ToList();
+            
+                     ViewBag.Tasks = cc.Tasks.ToList();
 
             return View(student);
         }
@@ -212,7 +212,7 @@ namespace Stusdent_task22.Controllers
             if (student == null)
                 return NotFound();
 
-            // ✅ التعديل الحقيقي
+            
             student.Name = g.Name;
             student.TaskId = g.TaskId;
 
@@ -242,7 +242,7 @@ namespace Stusdent_task22.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult DeleteStudentConfirmed(int studentId) // الاسم مختلف لتجنب التعارض
+        public IActionResult DeleteStudentConfirmed(int studentId) 
         {
             string isAdmin = HttpContext.Session.GetString("IsAdmin");
             if (isAdmin != "True")
@@ -254,7 +254,7 @@ namespace Stusdent_task22.Controllers
 
             if (student != null)
             {
-                // مع Cascade Delete، ما نحتاج نفصل المهمة يدوياً
+               
                 cc.Students.Remove(student);
                 cc.SaveChanges();
             }
@@ -288,7 +288,7 @@ namespace Stusdent_task22.Controllers
                              .Where(s => s.Name.Contains(key))
                              .ToList();
 
-            return View("ShowAllStudent", students); // نرسل القائمة للـ View الصحيح
+            return View("ShowAllStudent", students);
 
         }
         [HttpGet]
