@@ -11,12 +11,13 @@ namespace Stusdent_task22.Models
         public DbSet<Task> Tasks { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Student>()
-        .HasOne(s => s.Task)
-        .WithOne(t=>t.Student)
-        .HasForeignKey<Student>(s => s.TaskId)
-        .OnDelete(DeleteBehavior.Cascade);
+           
 
+            modelBuilder.Entity<Task>()
+               .HasMany(t => t.Student)      
+               .WithOne(s => s.Task)         
+               .HasForeignKey(s => s.TaskId)   
+               .OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<Student>().HasData(
     new Student

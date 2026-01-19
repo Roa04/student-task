@@ -22,7 +22,12 @@
             <td>@t.TaskId</td>
             <td>@t.title</td>
             <td>@t.Description</td>
-            <td>@(t.Student != null ? t.Student.Name : "-")</td>
+                <td>
+                    @(t.Student != null && t.Student.Any())
+                    {
+                        @string.Join(", ", t.Student.Select(s => s.Name))
+                    }
+                </td>
         </tr>
     }
     </tbody>

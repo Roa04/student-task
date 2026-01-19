@@ -21,7 +21,7 @@ else if (isAdmin == "True")
 else
 {
     <a href="@Url.Action("ShowStudent", "Student_Task", new { id = studentId })" class="btn btn-primary">View My Data</a>
-    <a href="@Url.Action("UpdateStudent", "Student_Task", new { id = studentId })" class="btn btn-primary">Update My Name</a>
+    <a href="@Url.Action("UpdateStudent", "Student_Task", new { id = studentId })" class="btn btn-primary">Update Profile</a>
     <a href="@Url.Action("Logout", "Student_Task")" class="btn btn-primary">Logout</a>
     <a href="@Url.Action("ChangePassword", "Student_Task")" class="btn btn-primary">Change Password</a>
 }
